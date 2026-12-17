@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Fetch GitHub Trending (weekly), filter AI-related repositories, keep Top 10.
+"""Weekly Top 10 AI tools tracker.
 
-Updates the table between TOP10 markers in README.md and writes a JSON snapshot
-to data/YYYY-MM-DD.json. Uses only the Python standard library.
+Pipeline:
+1. Fetch GitHub Trending (weekly) and filter AI-related repositories.
+2. Keep the Top 10 by stars gained this week.
+3. Back up the previous week's README to archive/YYYY-MM-DD.md.
+4. Replace the dynamic blocks in README.md with this week's data.
+5. Save data/YYYY-MM-DD.json, archive/YYYY-MM-DD.md and archive/README.md.
+
+Uses only the Python standard library.
 """
 
 from __future__ import annotations
@@ -15,11 +21,13 @@ import re
 import sys
 import urllib.error
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 README = ROOT / "README.md"
 DATA_DIR = ROOT / "data"
+ARCHIVE_DIR = ROOT / "archive"
 
 TRENDING_URL = "https://github.com/trending?since=weekly"
 USER_AGENT = "Mozilla/5.0 (compatible; weekly-top-ai-bot/1.0)"
@@ -33,6 +41,9 @@ AI_KEYWORDS = [
     r"智能", r"大模型", r"模型", r"算法", r"对话", r"机器人",
 ]
 BLOCKLIST = [r"\bnsfw\b", r"\bhentai\b", r"\bporn", r"\bxxx\b", r"成人", r"色情"]
+
+DATE_RE = re.compile(r"数据抓取时间：(\d{4}-\d{2}-\d{2})")
+HEADING_RE = re.compile(r"(## 📊 本周 Top 10（)\d{4}-\d{2}-\d{2}(）)")
 
 
 def fetch(url: str, headers: dict[str, str] | None = None) -> str:
@@ -90,6 +101,18 @@ def is_ai_tool(item: dict, meta: dict) -> bool:
     return any(re.search(p, haystack) for p in AI_KEYWORDS)
 
 
+def load_previous_snapshot(date_str: str) -> dict | None:
+    if not DATA_DIR.exists():
+        return None
+    files = sorted(p for p in DATA_DIR.glob("*.json") if p.stem < date_str)
+    if not files:
+        return None
+    try:
+        return json.loads(files[-1].read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return None
+
+
 def build_table(top: list[dict]) -> str:
     lines = [
         "| # | 项目 | 本周新增 ⭐ | 总 Stars | 语言 | 简介 |",
@@ -104,14 +127,49 @@ def build_table(top: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def update_readme(table: str, date_str: str) -> None:
-    text = README.read_text(encoding="utf-8")
-    start, end = "<!-- TOP10:START -->", "<!-- TOP10:END -->"
+def build_highlights(top: list[dict], prev: dict | None) -> str:
+    total_week = sum(it["stars_this_week"] for it in top)
+    leader = top[0]
+    langs = Counter(it["language"] for it in top).most_common(2)
+    lang_text = "、".join(f"{lang}（{n} 个）" for lang, n in langs)
+
+    lines = [
+        f"- **榜首**：[**{leader['repo']}**]({leader['url']}) 本周新增 +{leader['stars_this_week']:,} Stars — {leader['description'] or '—'}",
+        f"- **前十合计**：本周共新增 **+{total_week:,}** Stars，入榜项目以 {lang_text}为主。",
+        f"- **总 Stars 最高**：**{max(top, key=lambda x: x['stars_total'])['repo']}**（{max(it['stars_total'] for it in top):,} Stars）。",
+    ]
+    if prev and prev.get("items"):
+        prev_repos = {it["repo"] for it in prev["items"]}
+        prev_date = prev.get("date", "上周")
+        new_repos = [it["repo"] for it in top if it["repo"] not in prev_repos]
+        dropped = [it["repo"] for it in prev["items"] if it["repo"] not in {x["repo"] for x in top}]
+        if new_repos:
+            lines.append(f"- **本周新上榜**（对比 {prev_date}）：" + "、".join(f"[{r}](https://github.com/{r})" for r in new_repos))
+        else:
+            lines.append(f"- **榜单延续**：与 {prev_date} 相比前十项目全部相同，排名与 Star 有所变化。")
+        if dropped:
+            lines.append("- **跌出前十**：" + "、".join(f"`{r}`" for r in dropped))
+    return "\n".join(lines)
+
+
+def replace_block(text: str, name: str, content: str) -> str:
+    start, end = f"<!-- {name}:START -->", f"<!-- {name}:END -->"
     if start not in text or end not in text:
-        raise SystemExit("README.md is missing TOP10 markers")
-    block = f"{start}\n_数据抓取时间：{date_str}（UTC） · 来源：[GitHub Trending · Weekly]({TRENDING_URL})_\n\n{table}\n{end}"
-    new_text = re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: block, text, count=1, flags=re.S)
-    README.write_text(new_text, encoding="utf-8")
+        raise SystemExit(f"README.md is missing {name} markers")
+    block = f"{start}\n{content}\n{end}"
+    return re.sub(re.escape(start) + r".*?" + re.escape(end), lambda _: block, text, count=1, flags=re.S)
+
+
+def write_archive_index() -> None:
+    rows = ["| 日期 | 备份文件 | 榜首项目 |", "| --- | --- | --- |"]
+    files = sorted(ARCHIVE_DIR.glob("????-??-??.md"), reverse=True)
+    for p in files:
+        text = p.read_text(encoding="utf-8")
+        m = re.search(r"\|\s*1\s*\|\s*\[?\*\*([^*\]|]+)\*\*", text)
+        top = m.group(1) if m else "—"
+        rows.append(f"| {p.stem} | [archive/{p.name}]({p.name}) | `{top}` |")
+    content = "# 历史周榜备份\n\n每周自动归档当周 README，最新一周见仓库根目录 [README.md](../README.md)。\n\n" + "\n".join(rows) + "\n"
+    (ARCHIVE_DIR / "README.md").write_text(content, encoding="utf-8")
 
 
 def main() -> None:
@@ -119,6 +177,20 @@ def main() -> None:
     now = dt.datetime.now(dt.timezone.utc)
     date_str = now.strftime("%Y-%m-%d")
 
+    DATA_DIR.mkdir(exist_ok=True)
+    ARCHIVE_DIR.mkdir(exist_ok=True)
+
+    # 1. Back up the previous README under its own date before replacing it.
+    old_readme = README.read_text(encoding="utf-8")
+    old_date_m = DATE_RE.search(old_readme)
+    if old_date_m and old_date_m.group(1) != date_str:
+        old_date = old_date_m.group(1)
+        backup = ARCHIVE_DIR / f"{old_date}.md"
+        if not backup.exists():
+            backup.write_text(old_readme, encoding="utf-8")
+            print(f"archived previous README -> archive/{backup.name}")
+
+    # 2. Fetch and filter trending repositories.
     trending = parse_trending(fetch(TRENDING_URL))
     print(f"parsed {len(trending)} trending repositories")
 
@@ -145,7 +217,8 @@ def main() -> None:
     if not top:
         raise SystemExit("no AI repositories found in trending list")
 
-    DATA_DIR.mkdir(exist_ok=True)
+    # 3. Save JSON snapshot + update README dynamic blocks.
+    prev = load_previous_snapshot(date_str)
     snapshot = {
         "date": date_str,
         "week": f"{now.isocalendar().year}-W{now.isocalendar().week:02d}",
@@ -156,7 +229,21 @@ def main() -> None:
     (DATA_DIR / f"{date_str}.json").write_text(
         json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    update_readme(build_table(top), date_str)
+
+    new_readme = HEADING_RE.sub(lambda m: m.group(1) + date_str + m.group(2), old_readme, count=1)
+    new_readme = replace_block(
+        new_readme, "TOP10",
+        f"_数据抓取时间：{date_str}（UTC） · 来源：[GitHub Trending · Weekly]({TRENDING_URL})_\n\n{build_table(top)}",
+    )
+    new_readme = replace_block(new_readme, "HIGHLIGHTS", build_highlights(top, prev))
+    README.write_text(new_readme, encoding="utf-8")
+
+    # 4. Archive this week's README by date + rebuild archive index.
+    week_archive = ARCHIVE_DIR / f"{date_str}.md"
+    if not week_archive.exists() or week_archive.read_text(encoding="utf-8") != new_readme:
+        week_archive.write_text(new_readme, encoding="utf-8")
+    write_archive_index()
+
     print("top 10:")
     for i, it in enumerate(top, 1):
         print(f"  {i:2d}. {it['repo']} (+{it['stars_this_week']:,})")
