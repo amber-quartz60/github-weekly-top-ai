@@ -19,7 +19,9 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections import Counter
 from pathlib import Path
@@ -40,8 +42,20 @@ AI_KEYWORDS = [
     r"\btransformer(s)?\b", r"\bchatbot\b", r"\bgenerative\b", r"\bintelligence\b",
     r"智能", r"大模型", r"模型", r"算法", r"对话", r"机器人",
 ]
-BLOCKLIST = [r"\bnsfw\b", r"\bhentai\b", r"\bporn", r"\bxxx\b", r"成人", r"色情"]
 
+TRANSLATE_GLOSSARY = [
+    ("事后诸葛亮：", "Hindsight："),
+    ("克劳德", "Claude"),
+    ("氛围编码", "Vibe Coding"),
+    ("氛围编程", "Vibe Coding"),
+    ("人工智能代理", "AI 智能体"),
+    ("AI 代理", "AI 智能体"),
+    ("编码代理", "编码智能体"),
+    ("代理工程", "智能体工程"),
+    ("智能代理", "智能体"),
+    ("代理商", "智能体"),
+    ("代理", "智能体"),
+]
 DATE_RE = re.compile(r"数据抓取时间：(\d{4}-\d{2}-\d{2})")
 HEADING_RE = re.compile(r"(## 📊 本周 Top 10（)\d{4}-\d{2}-\d{2}(）)")
 
@@ -96,9 +110,124 @@ def is_ai_tool(item: dict, meta: dict) -> bool:
         item["description"],
         " ".join(meta.get("topics") or []),
     ]).lower()
-    if any(re.search(p, haystack) for p in BLOCKLIST):
-        return False
     return any(re.search(p, haystack) for p in AI_KEYWORDS)
+
+
+def _get_json(url: str, timeout: int = 15) -> object:
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8", errors="replace"))
+
+
+def _translate_gtx(chunk: str) -> str:
+    params = urllib.parse.urlencode({
+        "client": "gtx", "sl": "en", "tl": "zh-CN", "dt": "t", "q": chunk,
+    })
+    data = _get_json(f"https://translate.googleapis.com/translate_a/single?{params}")
+    segments = data[0] or []
+    return "".join(seg[0] for seg in segments if seg and seg[0]).strip()
+
+
+def _translate_clients5(chunk: str) -> str:
+    params = urllib.parse.urlencode({
+        "client": "dict-chrome-ex", "sl": "en", "tl": "zh-CN", "dt": "t", "q": chunk,
+    })
+    data = _get_json(f"https://clients5.google.com/translate_a/t?{params}")
+    if not data:
+        raise ValueError("empty translation response")
+    first = data[0] if isinstance(data, list) else data
+    if isinstance(first, list):
+        if first and isinstance(first[0], list):
+            return "".join(seg[0] for seg in first if seg and seg[0]).strip()
+        return str(first[0]).strip()
+    return str(first).strip()
+
+
+def _translate_mymemory(chunk: str) -> str:
+    parts: list[str] = []
+    rest = chunk
+    while rest:
+        piece = rest[:450]
+        if len(rest) > 450:
+            cut = max(piece.rfind(". "), piece.rfind(" "))
+            if cut > 100:
+                piece = rest[:cut + 1]
+        params = urllib.parse.urlencode({"q": piece, "langpair": "en|zh-CN"})
+        data = _get_json(f"https://api.mymemory.translated.net/get?{params}")
+        translated = (data.get("responseData") or {}).get("translatedText", "")
+        if not translated or "MYMEMORY WARNING" in translated.upper():
+            raise ValueError("MyMemory limit or empty response")
+        parts.append(translated.strip())
+        rest = rest[len(piece):].lstrip()
+    return " ".join(parts).strip()
+
+
+TRANSLATORS = [
+    ("google-gtx", _translate_gtx),
+    ("google-clients5", _translate_clients5),
+    ("mymemory", _translate_mymemory),
+]
+
+
+def _cjk_ratio(text: str) -> float:
+    visible = [c for c in text if not c.isspace()]
+    if not visible:
+        return 0.0
+    return sum(1 for c in visible if "\u4e00" <= c <= "\u9fff") / len(visible)
+
+
+def _split_chunks(text: str, limit: int = 1500) -> list[str]:
+    chunks, rest = [], text.strip()
+    while len(rest) > limit:
+        cut = max(rest.rfind("。", 0, limit), rest.rfind(". ", 0, limit), rest.rfind("\n", 0, limit))
+        cut = cut + 1 if cut > 200 else limit
+        chunks.append(rest[:cut].strip())
+        rest = rest[cut:].strip()
+    if rest:
+        chunks.append(rest)
+    return chunks
+
+
+def translate_to_zh(text: str, state: dict) -> str:
+    """Translate text to Simplified Chinese using public translation endpoints.
+
+    Tries providers in order, remembers the first working provider for subsequent
+    calls, applies a small terminology glossary, and falls back to the original.
+    """
+    if not text.strip():
+        return ""
+    if _cjk_ratio(text) > 0.35:
+        return text.strip()
+
+    chunks = _split_chunks(text)
+    translated: list[str] = []
+    for chunk in chunks:
+        result, ok = chunk, False
+        start = state.get("provider", 0)
+        for offset in range(len(TRANSLATORS)):
+            idx = (start + offset) % len(TRANSLATORS)
+            name, fn = TRANSLATORS[idx]
+            try:
+                result = fn(chunk)
+                if result:
+                    state["provider"] = idx
+                    ok = True
+                    break
+            except (urllib.error.URLError, TimeoutError, json.JSONDecodeError,
+                    ValueError, IndexError, KeyError, TypeError):
+                print(f"warning: translator {name} failed for chunk", file=sys.stderr)
+        if not ok:
+            print("warning: all translators failed, keeping original text", file=sys.stderr)
+        translated.append(result)
+        time.sleep(0.3)
+
+    out = " ".join(part for part in translated if part).strip() or text
+    for src, dst in TRANSLATE_GLOSSARY:
+        out = out.replace(src, dst)
+    # Add spaces between Chinese characters and adjacent Latin letters/numbers.
+    out = re.sub(r"(?<=[\u4e00-\u9fff])(?=[A-Za-z0-9])", " ", out)
+    out = re.sub(r"(?<=[A-Za-z0-9])(?=[\u4e00-\u9fff])", " ", out)
+    return re.sub(r"\s{2,}", " ", out).strip()
 
 
 def load_previous_snapshot(date_str: str) -> dict | None:
@@ -115,11 +244,11 @@ def load_previous_snapshot(date_str: str) -> dict | None:
 
 def build_table(top: list[dict]) -> str:
     lines = [
-        "| # | 项目 | 本周新增 ⭐ | 总 Stars | 语言 | 简介 |",
+        "| # | 项目 | 本周新增 ⭐ | 总 Stars | 语言 | 简介（中文） |",
         "| :-: | --- | ---: | ---: | --- | --- |",
     ]
     for i, it in enumerate(top, 1):
-        desc = it["description"].replace("|", "\\|") or "—"
+        desc = (it.get("description_zh") or it["description"]).replace("|", "\\|") or "—"
         lines.append(
             f"| {i} | [**{it['repo']}**]({it['url']}) | +{it['stars_this_week']:,} | "
             f"{it['stars_total']:,} | {it['language']} | {desc} |"
@@ -133,8 +262,9 @@ def build_highlights(top: list[dict], prev: dict | None) -> str:
     langs = Counter(it["language"] for it in top).most_common(2)
     lang_text = "、".join(f"{lang}（{n} 个）" for lang, n in langs)
 
+    leader_desc = leader.get("description_zh") or leader["description"] or "—"
     lines = [
-        f"- **榜首**：[**{leader['repo']}**]({leader['url']}) 本周新增 +{leader['stars_this_week']:,} Stars — {leader['description'] or '—'}",
+        f"- **榜首**：[**{leader['repo']}**]({leader['url']}) 本周新增 +{leader['stars_this_week']:,} Stars — {leader_desc}",
         f"- **前十合计**：本周共新增 **+{total_week:,}** Stars，入榜项目以 {lang_text}为主。",
         f"- **总 Stars 最高**：**{max(top, key=lambda x: x['stars_total'])['repo']}**（{max(it['stars_total'] for it in top):,} Stars）。",
     ]
@@ -216,6 +346,12 @@ def main() -> None:
     top = candidates[:10]
     if not top:
         raise SystemExit("no AI repositories found in trending list")
+
+    # Translate descriptions of the selected top 10 into Chinese.
+    translator_state: dict = {"provider": 0}
+    for it in top:
+        it["description_zh"] = translate_to_zh(it["description"], translator_state)
+        print(f"translated: {it['repo']} -> {it['description_zh'][:60]}")
 
     # 3. Save JSON snapshot + update README dynamic blocks.
     prev = load_previous_snapshot(date_str)
