@@ -16,8 +16,8 @@ _数据抓取时间：2026-12-17（UTC） · 来源：[GitHub Trending · Weekly
 
 | # | 项目 | 本周新增 ⭐ | 总 Stars | 语言 | 简介（中文） |
 | :-: | --- | ---: | ---: | --- | --- |
-| 1 | [**hindsightai/hindsight**](https://github.com/hindsightai/hindsight) | +7,890 | 74,445 | Python | Hindsight：智能体的学习记忆 |
-| 2 | [**BitterSecurity/Decepticon**](https://github.com/BitterSecurity/Decepticon) | +7,756 | 18,824 | Python | 红队自主黑客智能体 |
+| 1 | [**hindsightai/hindsight**](https://github.com/hindsightai/hindsight) | +7,890 | 74,445 | Python | Hindsight：智能体记忆可以学习 |
+| 2 | [**BitterSecurity/Decepticon**](https://github.com/BitterSecurity/Decepticon) | +7,756 | 18,826 | Python | 红队自主黑客智能体 |
 | 3 | [**DietrichGebert/ponytail**](https://github.com/DietrichGebert/ponytail) | +7,014 | 215,220 | JavaScript | 让你的 AI 智能体像房间里最懒的高级开发人员一样思考。最好的代码是你从未编写过的代码。 |
 | 4 | [**magnitudedev/magnitude**](https://github.com/magnitudedev/magnitude) | +6,972 | 21,602 | Rust | 开源推理引擎，可将模型分布在 GPU、RAM 和 SSD 上，以便它们可以在日常 Mac 和 PC 上运行。适用于 Apple Silicon、NVIDIA、AMD、Intel 或仅 CPU。 |
 | 5 | [**mksglu/context-mode**](https://github.com/mksglu/context-mode) | +6,499 | 42,052 | JavaScript | 免费的本地插件，可将工具输出保留在编码智能体的上下文窗口之外。沙箱和 SQLite FTS5 搜索，上下文字节数减少 99%。可与 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 和另外 4 个智能体配合使用。零遥测。 |
@@ -25,7 +25,7 @@ _数据抓取时间：2026-12-17（UTC） · 来源：[GitHub Trending · Weekly
 | 7 | [**NousResearch/hermes-agent**](https://github.com/NousResearch/hermes-agent) | +4,237 | 273,828 | Python | 与您共同成长的智能体 |
 | 8 | [**koala73/worldmonitor**](https://github.com/koala73/worldmonitor) | +3,507 | 95,365 | TypeScript | 开源实时全球情报仪表板、REST API 和 MCP 服务器 — 实时地缘政治、冲突、运输瓶颈、市场和国家风险。 |
 | 9 | [**jesdga95/basalt**](https://github.com/jesdga95/basalt) | +2,714 | 7,935 | C++ | 针对 NVIDIA Blackwell 优化的本地推理引擎 |
-| 10 | [**shanraisshan/claude-code-best-practice**](https://github.com/shanraisshan/claude-code-best-practice) | +1,319 | 72,184 | HTML | 从 Vibe Coding 到智能体工程 - 实践使 Claude 变得完美 |
+| 10 | [**shanraisshan/claude-code-best-practice**](https://github.com/shanraisshan/claude-code-best-practice) | +1,319 | 72,185 | HTML | 从 Vibe Coding 到智能体工程 - 实践使 Claude 变得完美 |
 <!-- TOP10:END -->
 
 > 简介由脚本自动翻译为中文，可能存在偏差；原始英文简介保存在 `data/` 快照的 `description` 字段中，中文译文保存在 `description_zh` 字段中。
@@ -33,7 +33,7 @@ _数据抓取时间：2026-12-17（UTC） · 来源：[GitHub Trending · Weekly
 ## 🔍 本周看点
 
 <!-- HIGHLIGHTS:START -->
-- **榜首**：[**hindsightai/hindsight**](https://github.com/hindsightai/hindsight) 本周新增 +7,890 Stars — Hindsight：智能体的学习记忆
+- **榜首**：[**hindsightai/hindsight**](https://github.com/hindsightai/hindsight) 本周新增 +7,890 Stars — Hindsight：智能体记忆可以学习
 - **前十合计**：本周共新增 **+52,943** Stars，入榜项目以 Python（4 个）、JavaScript（2 个）为主。
 - **总 Stars 最高**：**NousResearch/hermes-agent**（273,828 Stars）。
 <!-- HIGHLIGHTS:END -->

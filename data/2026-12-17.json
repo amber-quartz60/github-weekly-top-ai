@@ -2,7 +2,7 @@
   "date": "2026-12-17",
   "week": "2026-W51",
   "source": "https://github.com/trending?since=weekly",
-  "generated_at": "2026-12-17T16:41:49Z",
+  "generated_at": "2026-12-17T16:42:25Z",
   "items": [
     {
       "repo": "hindsightai/hindsight",
@@ -21,14 +21,14 @@
       "homepage": "https://hindsight.ai/oss",
       "created_at": "2025-10-30T11:49:48Z",
       "pushed_at": "2026-12-17T16:39:57Z",
-      "description_zh": "Hindsight：智能体的学习记忆"
+      "description_zh": "Hindsight：智能体记忆可以学习"
     },
     {
       "repo": "BitterSecurity/Decepticon",
       "url": "https://github.com/BitterSecurity/Decepticon",
       "description": "Autonomous Hacking Agent for Red Team",
       "stars_this_week": 7756,
-      "stars_total": 18824,
+      "stars_total": 18826,
       "language": "Python",
       "license": "Apache-2.0",
       "topics": [
@@ -156,7 +156,7 @@
       ],
       "homepage": "https://space.langbot.app/cloud",
       "created_at": "2022-12-07T08:48:02Z",
-      "pushed_at": "2026-12-17T16:40:55Z",
+      "pushed_at": "2026-12-17T16:42:22Z",
       "description_zh": "在你的聊天中工作的 AI 智能体 - 让人工智能参与对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram /WeChat(企业微信、企微智能机器人、公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g.与 ChatGPT(GPT Astra)、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi、openclaw / hermes agent、Multica 集成"
     },
     {
@@ -234,7 +234,7 @@
       "url": "https://github.com/shanraisshan/claude-code-best-practice",
       "description": "from vibe coding to agentic engineering - practice makes claude perfect",
       "stars_this_week": 1319,
-      "stars_total": 72184,
+      "stars_total": 72185,
       "language": "HTML",
       "license": "MIT",
       "topics": [
