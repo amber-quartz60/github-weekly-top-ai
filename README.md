@@ -15,7 +15,7 @@ _数据抓取时间：2026-12-17（UTC） · 来源：[GitHub Trending · Weekly
 | # | 项目 | 本周新增 ⭐ | 总 Stars | 语言 | 简介 |
 | :-: | --- | ---: | ---: | --- | --- |
 | 1 | [**hindsightai/hindsight**](https://github.com/hindsightai/hindsight) | +7,890 | 74,437 | Python | Hindsight: Agent Memory That Learns |
-| 2 | [**BitterSecurity/Decepticon**](https://github.com/BitterSecurity/Decepticon) | +7,756 | 18,804 | Python | Autonomous Hacking Agent for Red Team |
+| 2 | [**BitterSecurity/Decepticon**](https://github.com/BitterSecurity/Decepticon) | +7,756 | 18,805 | Python | Autonomous Hacking Agent for Red Team |
 | 3 | [**DietrichGebert/ponytail**](https://github.com/DietrichGebert/ponytail) | +7,014 | 215,214 | JavaScript | Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote. |
 | 4 | [**magnitudedev/magnitude**](https://github.com/magnitudedev/magnitude) | +6,972 | 21,596 | Rust | Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU. |
 | 5 | [**mksglu/context-mode**](https://github.com/mksglu/context-mode) | +6,499 | 42,046 | JavaScript | Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry. |
@@ -23,7 +23,7 @@ _数据抓取时间：2026-12-17（UTC） · 来源：[GitHub Trending · Weekly
 | 7 | [**NousResearch/hermes-agent**](https://github.com/NousResearch/hermes-agent) | +4,237 | 273,825 | Python | The agent that grows with you |
 | 8 | [**koala73/worldmonitor**](https://github.com/koala73/worldmonitor) | +3,507 | 95,364 | TypeScript | Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk. |
 | 9 | [**jesdga95/basalt**](https://github.com/jesdga95/basalt) | +2,714 | 7,927 | C++ | Local inference engine optimized for NVIDIA Blackwell |
-| 10 | [**shanraisshan/claude-code-best-practice**](https://github.com/shanraisshan/claude-code-best-practice) | +1,319 | 72,169 | HTML | from vibe coding to agentic engineering - practice makes claude perfect |
+| 10 | [**shanraisshan/claude-code-best-practice**](https://github.com/shanraisshan/claude-code-best-practice) | +1,319 | 72,171 | HTML | from vibe coding to agentic engineering - practice makes claude perfect |
 <!-- TOP10:END -->
 
 ## 🔍 本周看点

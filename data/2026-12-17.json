@@ -2,7 +2,7 @@
   "date": "2026-12-17",
   "week": "2026-W51",
   "source": "https://github.com/trending?since=weekly",
-  "generated_at": "2026-12-17T16:26:03Z",
+  "generated_at": "2026-12-17T16:26:56Z",
   "items": [
     {
       "repo": "hindsightai/hindsight",
@@ -27,7 +27,7 @@
       "url": "https://github.com/BitterSecurity/Decepticon",
       "description": "Autonomous Hacking Agent for Red Team",
       "stars_this_week": 7756,
-      "stars_total": 18804,
+      "stars_total": 18805,
       "language": "Python",
       "license": "Apache-2.0",
       "topics": [
@@ -225,7 +225,7 @@
       "url": "https://github.com/shanraisshan/claude-code-best-practice",
       "description": "from vibe coding to agentic engineering - practice makes claude perfect",
       "stars_this_week": 1319,
-      "stars_total": 72169,
+      "stars_total": 72171,
       "language": "HTML",
       "license": "MIT",
       "topics": [
