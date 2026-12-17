@@ -2,14 +2,14 @@
   "date": "2026-12-17",
   "week": "2026-W51",
   "source": "https://github.com/trending?since=weekly",
-  "generated_at": "2026-12-17T16:32:45Z",
+  "generated_at": "2026-12-17T16:33:41Z",
   "items": [
     {
       "repo": "hindsightai/hindsight",
       "url": "https://github.com/hindsightai/hindsight",
       "description": "Hindsight: Agent Memory That Learns",
       "stars_this_week": 7890,
-      "stars_total": 74437,
+      "stars_total": 74439,
       "language": "Python",
       "license": "MIT",
       "topics": [
@@ -27,7 +27,7 @@
       "url": "https://github.com/BitterSecurity/Decepticon",
       "description": "Autonomous Hacking Agent for Red Team",
       "stars_this_week": 7756,
-      "stars_total": 18813,
+      "stars_total": 18815,
       "language": "Python",
       "license": "Apache-2.0",
       "topics": [
@@ -53,7 +53,7 @@
       "url": "https://github.com/DietrichGebert/ponytail",
       "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
       "stars_this_week": 7014,
-      "stars_total": 215217,
+      "stars_total": 215218,
       "language": "JavaScript",
       "license": "MIT",
       "topics": [
@@ -212,7 +212,7 @@
       "url": "https://github.com/jesdga95/basalt",
       "description": "Local inference engine optimized for NVIDIA Blackwell",
       "stars_this_week": 2714,
-      "stars_total": 7929,
+      "stars_total": 7930,
       "language": "C++",
       "license": "MIT",
       "topics": [],
@@ -225,7 +225,7 @@
       "url": "https://github.com/shanraisshan/claude-code-best-practice",
       "description": "from vibe coding to agentic engineering - practice makes claude perfect",
       "stars_this_week": 1319,
-      "stars_total": 72178,
+      "stars_total": 72179,
       "language": "HTML",
       "license": "MIT",
       "topics": [

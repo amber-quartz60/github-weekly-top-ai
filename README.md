@@ -16,23 +16,23 @@ _数据抓取时间：2026-12-17（UTC） · 来源：[GitHub Trending · Weekly
 
 | # | 项目 | 本周新增 ⭐ | 总 Stars | 语言 | 简介 |
 | :-: | --- | ---: | ---: | --- | --- |
-| 1 | [**hindsightai/hindsight**](https://github.com/hindsightai/hindsight) | +7,890 | 74,437 | Python | Hindsight: Agent Memory That Learns |
-| 2 | [**BitterSecurity/Decepticon**](https://github.com/BitterSecurity/Decepticon) | +7,756 | 18,813 | Python | Autonomous Hacking Agent for Red Team |
-| 3 | [**DietrichGebert/ponytail**](https://github.com/DietrichGebert/ponytail) | +7,014 | 215,217 | JavaScript | Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote. |
+| 1 | [**hindsightai/hindsight**](https://github.com/hindsightai/hindsight) | +7,890 | 74,439 | Python | Hindsight: Agent Memory That Learns |
+| 2 | [**BitterSecurity/Decepticon**](https://github.com/BitterSecurity/Decepticon) | +7,756 | 18,815 | Python | Autonomous Hacking Agent for Red Team |
+| 3 | [**DietrichGebert/ponytail**](https://github.com/DietrichGebert/ponytail) | +7,014 | 215,218 | JavaScript | Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote. |
 | 4 | [**magnitudedev/magnitude**](https://github.com/magnitudedev/magnitude) | +6,972 | 21,596 | Rust | Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU. |
 | 5 | [**mksglu/context-mode**](https://github.com/mksglu/context-mode) | +6,499 | 42,048 | JavaScript | Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry. |
 | 6 | [**langbot-app/LangBot**](https://github.com/langbot-app/LangBot) | +5,035 | 25,531 | Python | AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、Knowledge、Plugins / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT Astra), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica |
 | 7 | [**NousResearch/hermes-agent**](https://github.com/NousResearch/hermes-agent) | +4,237 | 273,827 | Python | The agent that grows with you |
 | 8 | [**koala73/worldmonitor**](https://github.com/koala73/worldmonitor) | +3,507 | 95,365 | TypeScript | Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk. |
-| 9 | [**jesdga95/basalt**](https://github.com/jesdga95/basalt) | +2,714 | 7,929 | C++ | Local inference engine optimized for NVIDIA Blackwell |
-| 10 | [**shanraisshan/claude-code-best-practice**](https://github.com/shanraisshan/claude-code-best-practice) | +1,319 | 72,178 | HTML | from vibe coding to agentic engineering - practice makes claude perfect |
+| 9 | [**jesdga95/basalt**](https://github.com/jesdga95/basalt) | +2,714 | 7,930 | C++ | Local inference engine optimized for NVIDIA Blackwell |
+| 10 | [**shanraisshan/claude-code-best-practice**](https://github.com/shanraisshan/claude-code-best-practice) | +1,319 | 72,179 | HTML | from vibe coding to agentic engineering - practice makes claude perfect |
 <!-- TOP10:END -->
 
 ## 🔍 本周看点
 
 <!-- HIGHLIGHTS:START -->
 - **榜首**：[**hindsightai/hindsight**](https://github.com/hindsightai/hindsight) 本周新增 +7,890 Stars — Hindsight: Agent Memory That Learns
-- **前十合计**：本周共新增 **+52,943** Stars，入榜项目以 Python（4 个）、JavaScript（2 个） 为主。
+- **前十合计**：本周共新增 **+52,943** Stars，入榜项目以 Python（4 个）、JavaScript（2 个）为主。
 - **总 Stars 最高**：**NousResearch/hermes-agent**（273,827 Stars）。
 <!-- HIGHLIGHTS:END -->
 
